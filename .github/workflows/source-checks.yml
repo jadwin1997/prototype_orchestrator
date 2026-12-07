@@ -1,0 +1,24 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Python syntax
+        run: python -m compileall -q studio.py tools
+      - name: Validate configuration and example JSON
+        run: |
+          python -m json.tool opencode.json > /dev/null
+          python -m json.tool examples/wireless-lighting.json > /dev/null

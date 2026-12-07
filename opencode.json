@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "prototype",
+  "agents": {
+    "prototype": {
+      "mode": "primary",
+      "description": "Coordinate and deliver real electronics prototypes and rendered product videos"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "wireless-lighting-controller",
+  "name": "Wireless desktop lighting controller and remote",
+  "limitations": [
+    "Remote uses external USB power rather than an internal battery; a USB power bank enables handheld operation.",
+    "PCB footprints are custom generic through-hole pad groups, not dimension-verified footprints for purchasable ESP32-C3 modules, switches or buzzer. Verify and replace before ordering PCBs.",
+    "Main LED header supplies only 3.3 V from the module: use a short compatible strip. A 5 V strip needs its own rated supply and a data level shifter.",
+    "No real hardware has been assembled or tested; animation represents intended operation."
+  ],
+  "boards": [
+    {
+      "id": "main_controller", "size": [64, 44], "holes": [[4, 4], [60, 4], [4, 40], [60, 40]],
+      "pins": {"LED_DATA": "GPIO4", "BUZZER": "GPIO5", "STATUS": "GPIO6"},
+      "parts": [
+        {"ref": "U1", "value": "ESP32-C3 USB module", "at": [19, 15], "description": "USB-powered ESP32-C3 module, pinout to be matched to selected module", "pads": [
+          {"number":"1","name":"GND","xy":[0,0]}, {"number":"2","name":"3V3","xy":[0,2.54]},
+          {"number":"3","name":"GPIO4","xy":[0,5.08]}, {"number":"4","name":"GPIO5","xy":[0,7.62]},
+          {"number":"5","name":"GPIO6","xy":[0,10.16]}]},
+        {"ref":"J1","value":"LED strip output", "at":[49,15], "pads":[
+          {"number":"1","name":"GND","xy":[0,0]}, {"number":"2","name":"3V3","xy":[0,2.54]},
+          {"number":"3","name":"DATA","xy":[0,5.08]}]},
+        {"ref":"BZ1","value":"3.3V low-current piezo", "at":[45,30],"pads":[
+          {"number":"1","name":"SIGNAL","xy":[0,0]}, {"number":"2","name":"GND","xy":[0,2.54]}]},
+        {"ref":"D1","value":"Status indicator LED with integrated resistor", "at":[35,34],"pads":[
+          {"number":"1","name":"ANODE","xy":[0,0]}, {"number":"2","name":"GND","xy":[0,2.54]}]}
+      ],
+      "nets": {"GND":["U1.1","J1.1","BZ1.2","D1.2"], "3V3":["U1.2","J1.2"],
+        "LED_DATA":["U1.3","J1.3"], "BUZZ":["U1.4","BZ1.1"], "STATUS":["U1.5","D1.1"]}
+    },
+    {
+      "id": "wireless_remote", "size": [52, 38], "holes": [[4,4],[48,4],[4,34],[48,34]],
+      "pins": {"MODE_BUTTON":"GPIO4", "BRIGHT_BUTTON":"GPIO5", "STATUS":"GPIO6"},
+      "parts": [
+        {"ref":"U1","value":"ESP32-C3 USB module","at":[17,11],"description":"ESP32-C3 with onboard USB, externally powered remote","pads":[
+          {"number":"1","name":"GND","xy":[0,0]}, {"number":"2","name":"GPIO4","xy":[0,2.54]},
+          {"number":"3","name":"GPIO5","xy":[0,5.08]}, {"number":"4","name":"GPIO6","xy":[0,7.62]}]},
+        {"ref":"SW1","value":"Mode pushbutton","at":[39,11],"pads":[
+          {"number":"1","name":"INPUT","xy":[0,0]}, {"number":"2","name":"GND","xy":[0,2.54]}]},
+        {"ref":"SW2","value":"Brightness pushbutton","at":[39,22],"pads":[
+          {"number":"1","name":"INPUT","xy":[0,0]}, {"number":"2","name":"GND","xy":[0,2.54]}]},
+        {"ref":"D1","value":"Status LED with integrated resistor","at":[26,29],"pads":[
+          {"number":"1","name":"ANODE","xy":[0,0]}, {"number":"2","name":"GND","xy":[0,2.54]}]}
+      ],
+      "nets": {"GND":["U1.1","SW1.2","SW2.2","D1.2"], "MODE":["U1.2","SW1.1"],
+        "BRIGHT":["U1.3","SW2.1"], "STATUS":["U1.4","D1.1"]}
+    }
+  ],
+  "firmware": [
+    {"id":"main_controller","board":"main_controller","fqbn":"esp32:esp32:esp32c3","source":"main_controller.ino"},
+    {"id":"wireless_remote","board":"wireless_remote","fqbn":"esp32:esp32:esp32c3","source":"wireless_remote.ino"}
+  ],
+  "enclosures": [
+    {"id":"main_controller","board":"main_controller","height":19},
+    {"id":"wireless_remote","board":"wireless_remote","height":16}
+  ],
+  "videos": [
+    {"id":"product_showcase","enclosures":["main_controller","wireless_remote"],"exploded":true},
+    {"id":"wireless_interaction","enclosures":["wireless_remote","main_controller"],"exploded":false}
+  ]
+}
